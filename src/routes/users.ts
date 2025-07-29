@@ -41,7 +41,10 @@ users.get('/me', requireAuth, async (c) => {
   
   return c.json({
     success: true,
-    data: userData
+    id: userData.id,
+    email: userData.email,
+    fullName: userData.fullName,
+    ...userData
   });
 });
 
@@ -111,7 +114,9 @@ users.put('/me', requireAuth, async (c) => {
   return c.json({
     success: true,
     message: 'Profile updated successfully',
-    data: updatedUser
+    id: updatedUser.id,
+    fullName: updatedUser.fullName,
+    ...updatedUser
   });
 });
 
