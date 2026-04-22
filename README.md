@@ -17,6 +17,7 @@ A comprehensive Cloudflare Workers-based backend API for the Klear Karma wellnes
 ## 🏗️ Architecture
 
 ### Technology Stack
+
 - **Runtime**: Cloudflare Workers
 - **Framework**: Hono.js
 - **Storage**: Cloudflare KV
@@ -24,6 +25,7 @@ A comprehensive Cloudflare Workers-based backend API for the Klear Karma wellnes
 - **Language**: TypeScript
 
 ### KV Namespaces
+
 - `USERS_KV`: User profiles and authentication data
 - `PRACTITIONERS_KV`: Practitioner profiles and availability
 - `APPOINTMENTS_KV`: Booking and appointment data
@@ -35,6 +37,7 @@ A comprehensive Cloudflare Workers-based backend API for the Klear Karma wellnes
 ## 🚀 Quick Start
 
 ### Prerequisites
+
 - Node.js 18+
 - Cloudflare account
 - Wrangler CLI
@@ -128,15 +131,18 @@ wrangler deploy --env production
 ### Base URLs
 
 #### Production
+
 - **API**: `https://api.klearkarma.life`
 - **Health Check**: `https://api.klearkarma.life/health`
 - **Admin Portal**: `https://api.klearkarma.life/admin`
 
 #### Staging
+
 - **API**: `https://staging-api.klearkarma.life`
 - **Health Check**: `https://staging-api.klearkarma.life/health`
 
 #### Development
+
 - **API**: `https://dev-api.klearkarma.life`
 - **Local**: `http://localhost:8787`
 - **Health Check**: `http://localhost:8787/health`
@@ -144,6 +150,7 @@ wrangler deploy --env production
 ### Authentication
 
 All authenticated endpoints require a Bearer token in the Authorization header:
+
 ```
 Authorization: Bearer <jwt_token>
 ```
@@ -152,98 +159,98 @@ Authorization: Bearer <jwt_token>
 
 #### Authentication
 
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| POST | `/api/v1/auth/register` | User registration | No |
-| POST | `/api/v1/auth/login` | User login | No |
-| POST | `/api/v1/auth/refresh` | Refresh JWT token | No |
-| POST | `/api/v1/auth/logout` | User logout | Yes |
-| POST | `/api/v1/auth/forgot-password` | Request password reset | No |
-| POST | `/api/v1/auth/reset-password` | Reset password | No |
-| POST | `/api/v1/auth/verify-email` | Verify email address | No |
-| GET | `/api/v1/auth/me` | Get current user | Yes |
+| Method | Endpoint                         | Description            | Auth Required |
+| ------ | -------------------------------- | ---------------------- | ------------- |
+| POST   | `/api/v1/auth/register`        | User registration      | No            |
+| POST   | `/api/v1/auth/login`           | User login             | No            |
+| POST   | `/api/v1/auth/refresh`         | Refresh JWT token      | No            |
+| POST   | `/api/v1/auth/logout`          | User logout            | Yes           |
+| POST   | `/api/v1/auth/forgot-password` | Request password reset | No            |
+| POST   | `/api/v1/auth/reset-password`  | Reset password         | No            |
+| POST   | `/api/v1/auth/verify-email`    | Verify email address   | No            |
+| GET    | `/api/v1/auth/me`              | Get current user       | Yes           |
 
 #### Users
 
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| GET | `/api/v1/users/profile` | Get user profile | Yes |
-| PUT | `/api/v1/users/profile` | Update user profile | Yes |
-| POST | `/api/v1/users/change-password` | Change password | Yes |
-| PUT | `/api/v1/users/preferences` | Update preferences | Yes |
-| GET | `/api/v1/users/appointments` | Get user appointments | Yes |
-| GET | `/api/v1/users/messages` | Get user messages | Yes |
-| GET | `/api/v1/users/reviews` | Get user reviews | Yes |
-| DELETE | `/api/v1/users/account` | Delete user account | Yes |
+| Method | Endpoint                          | Description           | Auth Required |
+| ------ | --------------------------------- | --------------------- | ------------- |
+| GET    | `/api/v1/users/profile`         | Get user profile      | Yes           |
+| PUT    | `/api/v1/users/profile`         | Update user profile   | Yes           |
+| POST   | `/api/v1/users/change-password` | Change password       | Yes           |
+| PUT    | `/api/v1/users/preferences`     | Update preferences    | Yes           |
+| GET    | `/api/v1/users/appointments`    | Get user appointments | Yes           |
+| GET    | `/api/v1/users/messages`        | Get user messages     | Yes           |
+| GET    | `/api/v1/users/reviews`         | Get user reviews      | Yes           |
+| DELETE | `/api/v1/users/account`         | Delete user account   | Yes           |
 
 #### Practitioners
 
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| GET | `/api/v1/practitioners` | List practitioners | No |
-| GET | `/api/v1/practitioners/:id` | Get practitioner details | No |
-| GET | `/api/v1/practitioners/:id/availability` | Get availability | No |
-| PUT | `/api/v1/practitioners/profile` | Update practitioner profile | Yes (Practitioner) |
-| GET | `/api/v1/practitioners/appointments` | Get practitioner appointments | Yes (Practitioner) |
-| PUT | `/api/v1/practitioners/availability` | Update availability | Yes (Practitioner) |
+| Method | Endpoint                                   | Description                   | Auth Required      |
+| ------ | ------------------------------------------ | ----------------------------- | ------------------ |
+| GET    | `/api/v1/practitioners`                  | List practitioners            | No                 |
+| GET    | `/api/v1/practitioners/:id`              | Get practitioner details      | No                 |
+| GET    | `/api/v1/practitioners/:id/availability` | Get availability              | No                 |
+| PUT    | `/api/v1/practitioners/profile`          | Update practitioner profile   | Yes (Practitioner) |
+| GET    | `/api/v1/practitioners/appointments`     | Get practitioner appointments | Yes (Practitioner) |
+| PUT    | `/api/v1/practitioners/availability`     | Update availability           | Yes (Practitioner) |
 
 #### Services
 
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| GET | `/api/v1/services` | List services | No |
-| GET | `/api/v1/services/:id` | Get service details | No |
-| GET | `/api/v1/services/categories` | Get service categories | No |
-| GET | `/api/v1/services/practitioner/:id` | Get practitioner services | No |
-| POST | `/api/v1/services` | Create service | Yes (Practitioner) |
-| PUT | `/api/v1/services/:id` | Update service | Yes (Practitioner) |
-| DELETE | `/api/v1/services/:id` | Delete service | Yes (Practitioner) |
+| Method | Endpoint                              | Description               | Auth Required      |
+| ------ | ------------------------------------- | ------------------------- | ------------------ |
+| GET    | `/api/v1/services`                  | List services             | No                 |
+| GET    | `/api/v1/services/:id`              | Get service details       | No                 |
+| GET    | `/api/v1/services/categories`       | Get service categories    | No                 |
+| GET    | `/api/v1/services/practitioner/:id` | Get practitioner services | No                 |
+| POST   | `/api/v1/services`                  | Create service            | Yes (Practitioner) |
+| PUT    | `/api/v1/services/:id`              | Update service            | Yes (Practitioner) |
+| DELETE | `/api/v1/services/:id`              | Delete service            | Yes (Practitioner) |
 
 #### Appointments
 
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| POST | `/api/v1/appointments` | Book appointment | Yes |
-| GET | `/api/v1/appointments/:id` | Get appointment details | Yes |
-| PUT | `/api/v1/appointments/:id/status` | Update appointment status | Yes |
-| PUT | `/api/v1/appointments/:id/reschedule` | Reschedule appointment | Yes |
-| PUT | `/api/v1/appointments/:id/notes` | Add appointment notes | Yes |
-| GET | `/api/v1/appointments` | List appointments (Admin) | Yes (Admin) |
+| Method | Endpoint                                | Description               | Auth Required |
+| ------ | --------------------------------------- | ------------------------- | ------------- |
+| POST   | `/api/v1/appointments`                | Book appointment          | Yes           |
+| GET    | `/api/v1/appointments/:id`            | Get appointment details   | Yes           |
+| PUT    | `/api/v1/appointments/:id/status`     | Update appointment status | Yes           |
+| PUT    | `/api/v1/appointments/:id/reschedule` | Reschedule appointment    | Yes           |
+| PUT    | `/api/v1/appointments/:id/notes`      | Add appointment notes     | Yes           |
+| GET    | `/api/v1/appointments`                | List appointments (Admin) | Yes (Admin)   |
 
 #### Messages
 
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| POST | `/api/v1/messages` | Send message | Yes |
-| GET | `/api/v1/messages/:id` | Get message details | Yes |
-| GET | `/api/v1/messages/conversations` | Get user conversations | Yes |
-| GET | `/api/v1/messages/conversation/:id` | Get conversation messages | Yes |
-| PUT | `/api/v1/messages/conversation/:id/read` | Mark conversation as read | Yes |
-| DELETE | `/api/v1/messages/:id` | Delete message | Yes |
-| GET | `/api/v1/messages` | List all messages (Admin) | Yes (Admin) |
+| Method | Endpoint                                   | Description               | Auth Required |
+| ------ | ------------------------------------------ | ------------------------- | ------------- |
+| POST   | `/api/v1/messages`                       | Send message              | Yes           |
+| GET    | `/api/v1/messages/:id`                   | Get message details       | Yes           |
+| GET    | `/api/v1/messages/conversations`         | Get user conversations    | Yes           |
+| GET    | `/api/v1/messages/conversation/:id`      | Get conversation messages | Yes           |
+| PUT    | `/api/v1/messages/conversation/:id/read` | Mark conversation as read | Yes           |
+| DELETE | `/api/v1/messages/:id`                   | Delete message            | Yes           |
+| GET    | `/api/v1/messages`                       | List all messages (Admin) | Yes (Admin)   |
 
 #### Reviews
 
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| POST | `/api/v1/reviews` | Create review | Yes |
-| GET | `/api/v1/reviews/:id` | Get review details | No |
-| PUT | `/api/v1/reviews/:id` | Update review | Yes |
-| POST | `/api/v1/reviews/:id/response` | Add practitioner response | Yes (Practitioner) |
-| POST | `/api/v1/reviews/:id/helpful` | Mark review as helpful | Yes |
-| POST | `/api/v1/reviews/:id/report` | Report review | Yes |
-| GET | `/api/v1/reviews` | List reviews | No |
+| Method | Endpoint                         | Description               | Auth Required      |
+| ------ | -------------------------------- | ------------------------- | ------------------ |
+| POST   | `/api/v1/reviews`              | Create review             | Yes                |
+| GET    | `/api/v1/reviews/:id`          | Get review details        | No                 |
+| PUT    | `/api/v1/reviews/:id`          | Update review             | Yes                |
+| POST   | `/api/v1/reviews/:id/response` | Add practitioner response | Yes (Practitioner) |
+| POST   | `/api/v1/reviews/:id/helpful`  | Mark review as helpful    | Yes                |
+| POST   | `/api/v1/reviews/:id/report`   | Report review             | Yes                |
+| GET    | `/api/v1/reviews`              | List reviews              | No                 |
 
 #### Products
 
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| GET | `/api/v1/products` | List products with filters | No |
-| GET | `/api/v1/products/:id` | Get product details | No |
-| POST | `/api/v1/products` | Create new product | Yes (Practitioner/Admin) |
-| PUT | `/api/v1/products/:id` | Update product | Yes (Practitioner/Admin) |
-| DELETE | `/api/v1/products/:id` | Delete product | Yes (Practitioner/Admin) |
-| POST | `/api/v1/products/:id/verify` | Verify product | Yes (Curator/Admin) |
+| Method | Endpoint                        | Description                | Auth Required            |
+| ------ | ------------------------------- | -------------------------- | ------------------------ |
+| GET    | `/api/v1/products`            | List products with filters | No                       |
+| GET    | `/api/v1/products/:id`        | Get product details        | No                       |
+| POST   | `/api/v1/products`            | Create new product         | Yes (Practitioner/Admin) |
+| PUT    | `/api/v1/products/:id`        | Update product             | Yes (Practitioner/Admin) |
+| DELETE | `/api/v1/products/:id`        | Delete product             | Yes (Practitioner/Admin) |
+| POST   | `/api/v1/products/:id/verify` | Verify product             | Yes (Curator/Admin)      |
 
 ##### List Products with Filters
 
@@ -496,15 +503,15 @@ Response:
 
 #### Analytics
 
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| POST | `/api/v1/analytics/track` | Track event | Internal |
-| GET | `/api/v1/analytics/dashboard` | Get dashboard overview | Yes (Admin) |
-| GET | `/api/v1/analytics/users` | Get user analytics | Yes (Admin) |
-| GET | `/api/v1/analytics/appointments` | Get appointment analytics | Yes (Admin) |
-| GET | `/api/v1/analytics/revenue` | Get revenue analytics | Yes (Admin) |
-| GET | `/api/v1/analytics/health` | Get system health | Yes (Admin) |
-| GET | `/api/v1/analytics/practitioner/:id?` | Get practitioner analytics | Yes (Practitioner/Admin) |
+| Method | Endpoint                                | Description                | Auth Required            |
+| ------ | --------------------------------------- | -------------------------- | ------------------------ |
+| POST   | `/api/v1/analytics/track`             | Track event                | Internal                 |
+| GET    | `/api/v1/analytics/dashboard`         | Get dashboard overview     | Yes (Admin)              |
+| GET    | `/api/v1/analytics/users`             | Get user analytics         | Yes (Admin)              |
+| GET    | `/api/v1/analytics/appointments`      | Get appointment analytics  | Yes (Admin)              |
+| GET    | `/api/v1/analytics/revenue`           | Get revenue analytics      | Yes (Admin)              |
+| GET    | `/api/v1/analytics/health`            | Get system health          | Yes (Admin)              |
+| GET    | `/api/v1/analytics/practitioner/:id?` | Get practitioner analytics | Yes (Practitioner/Admin) |
 
 ### Request/Response Examples
 
@@ -549,21 +556,43 @@ curl "http://localhost:8787/api/v1/practitioners?specialization=Reiki&city=New+Y
 
 ### Environment Variables
 
-| Variable | Description | Default |
-|----------|-------------|----------|
+| Variable        | Description            | Default         |
+| --------------- | ---------------------- | --------------- |
 | `ENVIRONMENT` | Deployment environment | `development` |
-| `API_VERSION` | API version | `v1` |
-| `CORS_ORIGIN` | Allowed CORS origins | `*` |
+| `API_VERSION` | API version            | `v1`          |
+| `CORS_ORIGIN` | Allowed CORS origins   | `*`           |
 
 ### Secrets
 
-| Secret | Description | Required |
-|--------|-------------|----------|
-| `JWT_SECRET` | JWT signing secret | Yes |
-| `ENCRYPTION_KEY` | Data encryption key | Yes |
-| `WEBHOOK_SECRET` | Webhook verification secret | Yes |
+| Secret             | Description                 | Required |
+| ------------------ | --------------------------- | -------- |
+| `JWT_SECRET`     | JWT signing secret          | Yes      |
+| `ENCRYPTION_KEY` | Data encryption key         | Yes      |
+| `WEBHOOK_SECRET` | Webhook verification secret | Yes      |
 
 ## 🧪 Testing
+
+### Demo Admin User
+
+For testing and demonstration purposes, a demo admin user is available:
+
+**Demo Admin Credentials:**
+
+- Email: `admin@klearkarma.com`
+- Password: `KlearKarma2024!`
+- Role: `admin`
+- Permissions: Full admin access to all endpoints
+
+**Demo Admin Login:**
+
+```bash
+curl -X POST https://api.klearkarma.life/api/v1/admin/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "admin@klearkarma.com",
+    "password": "KlearKarma2024!"
+  }'
+```
 
 ### Mock Data
 
@@ -578,6 +607,7 @@ wrangler dev scripts/run-populate.ts --local
 ```
 
 Mock data includes:
+
 - 50 customer profiles
 - 25 practitioner profiles
 - 100+ services
@@ -585,6 +615,7 @@ Mock data includes:
 - 300+ reviews
 - 500+ messages
 - Analytics data
+- Demo admin user with full permissions
 
 ### API Testing
 
@@ -640,15 +671,15 @@ The API uses standardized error responses:
 
 ### Error Codes
 
-| Code | Description |
-|------|-------------|
-| 400 | Bad Request - Invalid input |
-| 401 | Unauthorized - Authentication required |
-| 403 | Forbidden - Insufficient permissions |
-| 404 | Not Found - Resource not found |
-| 409 | Conflict - Resource conflict |
-| 429 | Too Many Requests - Rate limit exceeded |
-| 500 | Internal Server Error - Server error |
+| Code | Description                             |
+| ---- | --------------------------------------- |
+| 400  | Bad Request - Invalid input             |
+| 401  | Unauthorized - Authentication required  |
+| 403  | Forbidden - Insufficient permissions    |
+| 404  | Not Found - Resource not found          |
+| 409  | Conflict - Resource conflict            |
+| 429  | Too Many Requests - Rate limit exceeded |
+| 500  | Internal Server Error - Server error    |
 
 ## 📈 Monitoring & Analytics
 
@@ -688,6 +719,7 @@ This project is licensed under the MIT License.
 ## 🆘 Support
 
 For support and questions:
+
 - Create an issue in the repository
 - Check the documentation
 - Review the API examples

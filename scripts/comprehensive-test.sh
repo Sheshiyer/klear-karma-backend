@@ -265,8 +265,8 @@ print_section "INFRASTRUCTURE TESTS"
 
 # Health and API Info Tests
 run_test "Health Check" "200" "$HEALTH_URL" "GET" "" "" "true" "status message"
-run_test "API Info" "200" "/" "GET" "" "" "true" "name version"
-run_test "API v1 Info" "200" "/api/v1" "GET" "" "" "true" "name version"
+run_test "API Info" "200" "https://klear-karma-backend.sheshnarayan-iyer.workers.dev/" "GET" "" "" "true" "name version"
+run_test "API v1 Info" "200" "https://klear-karma-backend.sheshnarayan-iyer.workers.dev/api/v1/info" "GET" "" "" "true" "name version"
 
 print_section "AUTHENTICATION TESTS"
 
